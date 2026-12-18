@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/atkinson-hyperlegible/400.css";
+@import "@fontsource/atkinson-hyperlegible/700.css";
+@import "@fontsource/atkinson-hyperlegible/400-italic.css";
+
+/*
+ * Light “field notebook” palette by default; a dark palette (Understory’s
+ * colours) when the reader’s system asks for it. Every text colour is
+ * checked against its background for WCAG AA contrast.
+ */
+@theme {
+  --font-sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", "Iowan Old Style", Palatino, Georgia, serif;
+
+  --color-bg: #f7f2e8;
+  --color-elev: #fffcf6;
+  --color-surface: #efe6d6;
+  --color-line: #d8cab3;
+  --color-fg: #1d1813;
+  --color-muted: #54483c;
+  --color-faint: #6b5d4f;
+  --color-accent: #8a5512;
+  --color-accent-ink: #fffaf0;
+  --color-accent-soft: #f3e2c2;
+  --color-moss: #355f33;
+  --color-moss-soft: #dfead6;
+  --color-rust: #9a3a22;
+  --color-rust-soft: #f5ddd3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #15120f;
+    --color-elev: #1d1915;
+    --color-surface: #27211b;
+    --color-line: #40372d;
+    --color-fg: #f3ecdf;
+    --color-muted: #c2b29c;
+    --color-faint: #a08f7b;
+    --color-accent: #e0b46a;
+    --color-accent-ink: #2a1e0c;
+    --color-accent-soft: #3a2d1a;
+    --color-moss: #a9c29e;
+    --color-moss-soft: #24301f;
+    --color-rust: #f0a089;
+    --color-rust-soft: #3b2119;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "permaculture-what-the-heck",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Permaculture: What the heck is it anyway? A five-module beginner course.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 8080",
+    "build": "vite build && node --experimental-strip-types --no-warnings scripts/postbuild.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 8081",
+    "typecheck": "tsc --noEmit",
+    "check:content": "node --experimental-strip-types --no-warnings scripts/check-content.mjs",
+    "export:md": "node --experimental-strip-types --no-warnings scripts/export-markdown.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@tanstack/react-router": "^1.171.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "engines": {
+    "node": ">=22.6"
+  }
+}
